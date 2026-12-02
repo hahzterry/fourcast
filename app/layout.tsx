@@ -11,27 +11,56 @@ const sans = localFont({
   display: "swap",
 });
 
-const TITLE = "Fourcast: know tonight if tomorrow's payment will clear";
-const DESCRIPTION =
-  "Fourcast finds the Klarna, Afterpay and Affirm payments that won't make it before your paycheck lands, and tells you what to do the night before.";
+const TITLE =
+  "Monyuny: Know tonight if tomorrow's payment will clear";
 
-// The link preview image comes from app/opengraph-image.tsx (Next adds og:image and twitter:image itself).
+const DESCRIPTION =
+  "Monyuny finds the Klarna, Afterpay and Affirm payments that won't make it before your paycheck lands, and tells you what to do the night before.";
+
+// The link preview image comes from app/opengraph-image.tsx
+// (Next adds og:image and twitter:image itself).
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fourcast-zimran.vercel.app"),
-  // Screens set a short name ("Tonight"); the template adds the product.
-  title: { default: TITLE, template: "%s · Fourcast" },
+  metadataBase: new URL("https://monyuny.com"),
+
+  title: {
+    default: TITLE,
+    template: "%s · Monyuny",
+  },
+
   description: DESCRIPTION,
-  openGraph: { type: "website", siteName: "Fourcast", url: "/", title: TITLE, description: DESCRIPTION },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+
+  openGraph: {
+    type: "website",
+    siteName: "Monyuny",
+    url: "/",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
-// "cover" lets the page reach under the phone's home indicator; the bottom bar pads itself with
-// env(safe-area-inset-bottom) in components/app-shell.tsx.
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
+// "cover" lets the page reach under the phone's home indicator;
+// the bottom bar pads itself with env(safe-area-inset-bottom)
+// in components/app-shell.tsx.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${sans.variable} h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col">
         <AppShell>{children}</AppShell>
       </body>

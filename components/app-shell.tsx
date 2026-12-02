@@ -32,7 +32,7 @@ export const APP_TABS = [
 
 /** What leaves the browser, said plainly: plans stay here, AI reading and letter drafts go to Google's Gemini. */
 const FOOTNOTE =
-  "Not financial advice. Your plans are saved only in this browser. Text or screenshots you ask Fourcast to read, and the notes for a dispute letter, are sent to Google's Gemini AI and are not stored by us.";
+  "Not financial advice. Your plans are saved only in this browser. Text or screenshots you ask Monyuny to read, and the notes for a dispute letter, are sent to Google's Gemini AI and are not stored by us.";
 
 const focus = "outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 const action =
@@ -78,7 +78,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     </a>
   );
   const home = (
-    <Link href="/" aria-label="Fourcast home" className={cn("flex h-11 items-center rounded-md", focus)} onClick={() => setOpen(false)}>
+    <Link href="/" aria-label="Monyuny home" className={cn("flex h-11 items-center rounded-md", focus)} onClick={() => setOpen(false)}>
       <Logo />
     </Link>
   );

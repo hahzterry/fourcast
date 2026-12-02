@@ -1,5 +1,5 @@
 // Server only: turns a pasted confirmation or a screenshot into a Plan.
-// This is the only place Fourcast uses AI; all math stays in lib/plan.ts.
+// This is the only place Monyuny uses AI; all math stays in lib/plan.ts.
 import { askFirst, extractJson, type ChatMessage } from "./llm";
 import { PlanDraftSchema } from "./schema";
 import type { PlanDraft } from "./schema";

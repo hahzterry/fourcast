@@ -189,7 +189,7 @@ export type ReadPlanResponse =
   | { error: string; code: ReadPlanError };
 
 /**
- * One payment of a plan, past or future. Fourcast has no bank link, so the past is inferred from the plan:
+ * One payment of a plan, past or future. Monyuny has no bank link, so the past is inferred from the plan:
  * "before" = paid before the plan was added, "taken" = its date passed (autopay), "missed" = marked as failed.
  */
 export type PaymentRow = { date: ISODate; amount: Cents; status: "before" | "taken" | "missed" | "today" | "upcoming" };

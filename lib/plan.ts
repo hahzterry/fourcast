@@ -1,4 +1,4 @@
-// The core of Fourcast: plain, deterministic money math. No AI here.
+// The core of Monyuny: plain, deterministic money math. No AI here.
 // Rules (golden cases in lib/plan.test.ts and demo_inputs.md):
 // - Dates are "YYYY-MM-DD" strings, money is integer cents.
 // - `today` always comes from the caller (the browser), never from the server clock.

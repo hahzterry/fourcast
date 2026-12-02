@@ -7,9 +7,13 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --font-sans: var(--font-sans);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-heading: var(--font-sans);
+
+  /* Sidebar */
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -18,36 +22,68 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
+
+  /* Charts */
+
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+
+  /* Core interface */
+
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
+
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
+
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
+
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
+
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+
+  /* Monyuny brand colors */
+
+  --color-forest: var(--forest);
+  --color-lime: var(--lime);
+  --color-lime-foreground: var(--lime-foreground);
+  --color-lavender: var(--lavender);
+  --color-lavender-foreground: var(--lavender-foreground);
+  --color-cream: var(--cream);
+  --color-mint: var(--mint);
+
+  /* Financial status colors */
+
   --color-payday: var(--payday);
   --color-payday-soft: var(--payday-soft);
+  --color-on-payday: var(--on-payday);
+
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
+
   --color-tight: var(--tight);
   --color-tight-soft: var(--tight-soft);
+
   --color-short: var(--short);
   --color-short-soft: var(--short-soft);
-  --color-on-payday: var(--on-payday);
+
+  /* Modern rounded corners */
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -55,129 +91,502 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Animations */
+
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+
   @keyframes marquee {
-  from {
-    transform: translateX(0);
+    from {
+      transform: translateX(0);
     }
-  to {
-    transform: translateX(calc(-100% - var(--gap)));
+
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
     }
   }
+
   @keyframes marquee-vertical {
-  from {
-    transform: translateY(0);
+    from {
+      transform: translateY(0);
     }
-  to {
-    transform: translateY(calc(-100% - var(--gap)));
+
+    to {
+      transform: translateY(calc(-100% - var(--gap)));
     }
   }
 }
+
+/* ==================================================
+   MONYUNY — BRAND PALETTE
+   Forest Green × Electric Lime × Soft Lavender
+   ================================================== */
 
 :root {
-  /* Fourcast palette v3 — our own (see DESIGN.md): dollar green, payday sky blue, green-black ink. */
-  --background: #f5f7f4;
-  --foreground: #0f1f1a;
+  color-scheme: light;
+
+  /* Brand identity */
+
+  --forest: #07543d;
+  --lime: #d4fa65;
+  --lime-foreground: #10251c;
+  --lavender: #eae4ff;
+  --lavender-foreground: #51329f;
+  --cream: #f8f9f2;
+  --mint: #ddf8e8;
+
+  /* Main application */
+
+  --background: #f8f9f2;
+  --foreground: #10251c;
+
   --card: #ffffff;
-  --card-foreground: #0f1f1a;
+  --card-foreground: #10251c;
+
   --popover: #ffffff;
-  --popover-foreground: #0f1f1a;
-  --primary: #0b6e4f;
-  --primary-foreground: #f5f7f4;
-  --secondary: #e7ece8;
-  --secondary-foreground: #0f1f1a;
-  --muted: #e7ece8;
-  --muted-foreground: #4f5f58;
-  --accent: #e3edfc;
-  --accent-foreground: #1e4fa8;
-  --destructive: #b83e0b;
-  --border: #d9e0db;
-  --input: #c5cfc9;
-  --ring: #2e6fe0;
-  --radius: 0.5rem;
+  --popover-foreground: #10251c;
 
-  --payday: #2c6bd7;
-  --payday-soft: #e3edfc;
-  --on-payday: #f5f7f4;
-  --ok: #0b6e4f;
-  --ok-soft: #dff2e8;
-  --tight: #9a5800;
-  --tight-soft: #fcefd3;
-  --short: #b83e0b;
-  --short-soft: #fde4d8;
+  /* Signature forest green */
 
-  --chart-1: #0b6e4f;
-  --chart-2: #2c6bd7;
-  --chart-3: #9a5800;
-  --chart-4: #b83e0b;
-  --chart-5: #4f5f58;
+  --primary: #07543d;
+  --primary-foreground: #ffffff;
+
+  /* Secondary surfaces */
+
+  --secondary: #e9eee4;
+  --secondary-foreground: #18382a;
+
+  --muted: #edf0e9;
+  --muted-foreground: #526258;
+
+  /* Electric lime accent */
+
+  --accent: #d4fa65;
+  --accent-foreground: #10251c;
+
+  /* Errors and destructive actions */
+
+  --destructive: #c52e48;
+  --destructive-foreground: #ffffff;
+
+  /* Borders and form fields */
+
+  --border: #dde5da;
+  --input: #a2b2a5;
+  --ring: #6844c4;
+
+  /* Rounded fintech interface */
+
+  --radius: 1rem;
+
+  /* Payday — lavender */
+
+  --payday: #6844c4;
+  --payday-soft: #eae4ff;
+  --on-payday: #ffffff;
+
+  /* Safe payment — mint green */
+
+  --ok: #087a50;
+  --ok-soft: #ddf8e8;
+
+  /* Tight balance — golden amber */
+
+  --tight: #895400;
+  --tight-soft: #fff0c2;
+
+  /* Payment at risk — watermelon red */
+
+  --short: #c52e48;
+  --short-soft: #ffe3e8;
+
+  /* Financial chart colors */
+
+  --chart-1: #07543d;
+  --chart-2: #6844c4;
+  --chart-3: #b0cf35;
+  --chart-4: #c52e48;
+  --chart-5: #b87913;
+
+  /* Sidebar */
+
   --sidebar: #ffffff;
-  --sidebar-foreground: #0f1f1a;
-  --sidebar-primary: #0b6e4f;
-  --sidebar-primary-foreground: #f5f7f4;
-  --sidebar-accent: #e3edfc;
-  --sidebar-accent-foreground: #0f1f1a;
-  --sidebar-border: #d9e0db;
-  --sidebar-ring: #2e6fe0;
+  --sidebar-foreground: #10251c;
+
+  --sidebar-primary: #07543d;
+  --sidebar-primary-foreground: #ffffff;
+
+  --sidebar-accent: #d4fa65;
+  --sidebar-accent-foreground: #10251c;
+
+  --sidebar-border: #dde5da;
+  --sidebar-ring: #6844c4;
 }
+
+/* ==================================================
+   MONYUNY — DARK MODE
+   Midnight Forest × Electric Lime
+   ================================================== */
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  color-scheme: dark;
+
+  /* Brand identity */
+
+  --forest: #07543d;
+  --lime: #d4fa65;
+  --lime-foreground: #10251c;
+
+  --lavender: #302548;
+  --lavender-foreground: #d4c4ff;
+
+  --cream: #101c16;
+  --mint: #143c2c;
+
+  /* Main application */
+
+  --background: #0b1711;
+  --foreground: #f1f7ed;
+
+  --card: #14231b;
+  --card-foreground: #f1f7ed;
+
+  --popover: #192b21;
+  --popover-foreground: #f1f7ed;
+
+  /* Bright primary actions */
+
+  --primary: #d4fa65;
+  --primary-foreground: #10251c;
+
+  /* Secondary surfaces */
+
+  --secondary: #20362a;
+  --secondary-foreground: #e5f3e8;
+
+  --muted: #1c3024;
+  --muted-foreground: #a9bcae;
+
+  /* Accent */
+
+  --accent: #d4fa65;
+  --accent-foreground: #10251c;
+
+  /* Errors */
+
+  --destructive: #ff8196;
+  --destructive-foreground: #291018;
+
+  /* Borders and inputs */
+
+  --border: #2b4234;
+  --input: #607b69;
+  --ring: #c2aaff;
+
+  /* Payday */
+
+  --payday: #c2aaff;
+  --payday-soft: #302548;
+  --on-payday: #211637;
+
+  /* Safe payment */
+
+  --ok: #6ce5a4;
+  --ok-soft: #143c2c;
+
+  /* Tight balance */
+
+  --tight: #ffd477;
+  --tight-soft: #3b2c13;
+
+  /* Payment at risk */
+
+  --short: #ff8196;
+  --short-soft: #421f2b;
+
+  /* Financial charts */
+
+  --chart-1: #6ce5a4;
+  --chart-2: #c2aaff;
+  --chart-3: #d4fa65;
+  --chart-4: #ff8196;
+  --chart-5: #ffd477;
+
+  /* Sidebar */
+
+  --sidebar: #101f17;
+  --sidebar-foreground: #f1f7ed;
+
+  --sidebar-primary: #d4fa65;
+  --sidebar-primary-foreground: #10251c;
+
+  --sidebar-accent: #20362a;
+  --sidebar-accent-foreground: #d4fa65;
+
+  --sidebar-border: #2b4234;
+  --sidebar-ring: #c2aaff;
 }
+
+/* ==================================================
+   BASE STYLING
+   ================================================== */
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
+
   html {
     @apply font-sans;
+
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
   }
-}
-@layer base {
+
+  body {
+    @apply bg-background text-foreground;
+
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.035em;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  summary,
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background: var(--lime);
+    color: var(--lime-foreground);
+  }
+
   .tabular {
     font-variant-numeric: tabular-nums;
   }
 }
 
+/* ==================================================
+   MONYUNY CUSTOM UI UTILITIES
+   ================================================== */
+
+@layer utilities {
+  /* Premium card with a subtle shadow */
+
+  .monyuny-card {
+    background: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 20px rgb(7 84 61 / 0.045);
+  }
+
+  /* Signature forest green card */
+
+  .monyuny-forest-card {
+    background: var(--forest);
+    color: #ffffff;
+    border-radius: 1.5rem;
+  }
+
+  /* Electric lime highlight card */
+
+  .monyuny-lime-card {
+    background: var(--lime);
+    color: var(--lime-foreground);
+    border-radius: 1.5rem;
+  }
+
+  /* Lavender payday card */
+
+  .monyuny-payday-card {
+    background: var(--payday-soft);
+    color: var(--lavender-foreground);
+    border-radius: 1.25rem;
+  }
+
+  /* Signature brand gradient */
+
+  .monyuny-gradient {
+    background: linear-gradient(
+      135deg,
+      #07543d 0%,
+      #0c704f 55%,
+      #21865b 100%
+    );
+
+    color: #ffffff;
+  }
+
+  /* Electric lime call to action */
+
+  .monyuny-cta {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--lime);
+    color: var(--lime-foreground);
+
+    padding: 0.875rem 1.5rem;
+    border-radius: 0.875rem;
+
+    font-weight: 700;
+    letter-spacing: -0.02em;
+
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .monyuny-cta:hover {
+    background: #c8f34c;
+    box-shadow: 0 5px 20px rgb(7 84 61 / 0.14);
+    transform: translateY(-2px);
+  }
+
+  .monyuny-cta:active {
+    transform: scale(0.98);
+  }
+
+  .monyuny-cta:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  /* Small premium badge */
+
+  .monyuny-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+
+    background: var(--lime);
+    color: var(--lime-foreground);
+
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  /* Financial status badges */
+
+  .monyuny-status-ok {
+    background: var(--ok-soft);
+    color: var(--ok);
+    border-radius: 0.75rem;
+  }
+
+  .monyuny-status-tight {
+    background: var(--tight-soft);
+    color: var(--tight);
+    border-radius: 0.75rem;
+  }
+
+  .monyuny-status-short {
+    background: var(--short-soft);
+    color: var(--short);
+    border-radius: 0.75rem;
+  }
+
+  /* Larger financial figures */
+
+  .monyuny-balance {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 750;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Optional frosted navigation */
+
+  .monyuny-glass {
+    background: color-mix(
+      in srgb,
+      var(--background) 88%,
+      transparent
+    );
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-color: var(--border);
+  }
+
+  /* Subtle card interaction */
+
+  .monyuny-interactive {
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .monyuny-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgb(7 84 61 / 0.08);
+  }
+
+  .monyuny-interactive:active {
+    transform: scale(0.99);
+  }
+}
+
+/* ==================================================
+   DARK MODE COMPONENT REFINEMENTS
+   ================================================== */
+
+.dark .monyuny-card {
+  box-shadow: 0 4px 20px rgb(0 0 0 / 0.15);
+}
+
+.dark .monyuny-interactive:hover {
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+}
+
+/* ==================================================
+   FORECAST ANIMATION
+   ================================================== */
+
 @keyframes fill-in {
   from {
     opacity: 0;
-    transform: scale(0.92);
+    transform: scale(0.96);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -188,16 +597,87 @@
   animation: fill-in 260ms ease-out both;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .forecast-row {
-    animation: none;
+/* ==================================================
+   OPTIONAL PAGE ENTRANCE ANIMATION
+   ================================================== */
+
+@keyframes monyuny-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
-/* Full-width bands (landing) inside the centered main column. */
+
+.monyuny-enter {
+  animation: monyuny-enter 300ms ease-out both;
+}
+
+/* ==================================================
+   SCROLLBAR
+   ================================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--input) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--input);
+  border-radius: 999px;
+}
+
+/* ==================================================
+   ACCESSIBILITY — REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .forecast-row,
+  .monyuny-enter,
+  .animate-marquee,
+  .animate-marquee-vertical {
+    animation: none !important;
+  }
+
+  .monyuny-cta,
+  .monyuny-interactive {
+    transition: none;
+  }
+
+  .monyuny-cta:hover,
+  .monyuny-cta:active,
+  .monyuny-interactive:hover,
+  .monyuny-interactive:active {
+    transform: none;
+  }
+}
+
+/* ==================================================
+   FULL-WIDTH LANDING PAGE BANDS
+   ================================================== */
+
 html,
 body {
   overflow-x: clip;
 }
+
 .full-bleed {
   width: 100vw;
   margin-left: calc(50% - 50vw);

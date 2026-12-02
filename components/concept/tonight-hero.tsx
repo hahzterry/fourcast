@@ -81,7 +81,7 @@ export function TonightHero({
         <MoonStar className={cn("size-4", isDone ? "text-muted-foreground" : fails ? "text-short" : "text-tight")} aria-hidden /> Tonight,{" "}
         {formatShort(today)}
       </p>
-      {/* Announced when it changes. "Marked", not "covered": Fourcast only knows what the person told it. */}
+      {/* Announced when it changes. "Marked", not "covered": Monyuny only knows what the person told it. */}
       <div role="status" aria-live="polite">
         <h1 id="tonight-title" className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-balance sm:text-5xl">
           {isDone
@@ -94,7 +94,7 @@ export function TonightHero({
         </h1>
         {isDone && (
           <p className="mt-3 max-w-2xl text-lg">
-            Fourcast can&apos;t see your bank. Plans and Forecast keep counting your last typed balance until you update it.
+            Monyuny can&apos;t see your bank. Plans and Monyuny keep counting your last typed balance until you update it.
           </p>
         )}
       </div>

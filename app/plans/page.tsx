@@ -29,8 +29,11 @@ export default function PlansPage() {
   const today = useToday();
   const due = useQueryParam("due");
 
-  if (state === undefined || !today) return <HomeSkeleton />;
-  if (state === null)
+  if (state === undefined || !today) {
+    return <HomeSkeleton />;
+  }
+
+  if (state === null) {
     return (
       <Welcome
         fromReminder={Boolean(due)}
@@ -38,12 +41,24 @@ export default function PlansPage() {
         onStart={() => save(emptyState())}
       />
     );
-  return <Overview state={state} today={today} save={save} />;
+  }
+
+  return (
+    <Overview
+      state={state}
+      today={today}
+      save={save}
+    />
+  );
 }
 
 function HomeSkeleton() {
   return (
-    <div className="space-y-4" aria-busy="true" aria-label="Loading your plans">
+    <div
+      className="space-y-4"
+      aria-busy="true"
+      aria-label="Loading your plans"
+    >
       <Skeleton className="h-12 w-2/3" />
       <Skeleton className="h-6 w-1/2" />
       <Skeleton className="h-24 w-full" />
@@ -65,21 +80,34 @@ function Welcome({
   return (
     <section className="max-w-2xl space-y-5 py-6 sm:py-12">
       {fromReminder && (
-        <p className="rounded-lg bg-tight-soft px-4 py-3" role="status">
-          This reminder was made on another device. Fourcast keeps your plans in the browser where you added them.
+        <p
+          className="rounded-lg bg-tight-soft px-4 py-3"
+          role="status"
+        >
+          This reminder was made on another device.
+          Monyuny keeps your plans in the browser where
+          you added them.
         </p>
       )}
+
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
         Your plans live here
       </h1>
+
       <p className="text-lg text-muted-foreground">
-        Try Fourcast on sample data first, or add your own Klarna, Afterpay and
-        Affirm plans. It takes about a minute.
+        Try Monyuny on sample data first, or add your
+        own Klarna, Afterpay and Affirm plans. It takes
+        about a minute.
       </p>
+
       <div className="flex flex-wrap gap-3">
-        <Button className="h-12 px-6 text-base" onClick={onSample}>
+        <Button
+          className="h-12 px-6 text-base"
+          onClick={onSample}
+        >
           Try it with sample data
         </Button>
+
         <Button
           variant="outline"
           className="h-12 px-6 text-base"
@@ -88,8 +116,10 @@ function Welcome({
           Start with my numbers
         </Button>
       </div>
+
       <p className="text-sm text-muted-foreground">
-        No sign-up. Your plans are saved only in this browser.
+        No sign-up. Your plans are saved only in this
+        browser.
       </p>
     </section>
   );
@@ -105,34 +135,74 @@ function Overview({
   save: (s: AppState) => boolean;
 }) {
   const due = useQueryParam("due");
+
   const [checkInOpen, setCheckInOpen] = useState(true);
   const [editMoney, setEditMoney] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
-  const timeline = state.money ? buildTimeline(state, today) : null;
-  const returns: Record<string, ISODate> = Object.fromEntries(
-    state.plans
-      .filter((p) => p.status === "returned" && p.returnedOn)
-      .map((p) => [p.id, p.returnedOn as ISODate]),
+  const [notice, setNotice] = useState<string | null>(
+    null,
   );
+
+  const timeline = state.money
+    ? buildTimeline(state, today)
+    : null;
+
+  const returns: Record<string, ISODate> =
+    Object.fromEntries(
+      state.plans
+        .filter(
+          (p) =>
+            p.status === "returned" && p.returnedOn,
+        )
+        .map((p) => [
+          p.id,
+          p.returnedOn as ISODate,
+        ]),
+    );
+
   const risks = state.money
-    ? debitRisks(state, today).filter((r) => !r.disputed)
+    ? debitRisks(state, today).filter(
+        (r) => !r.disputed,
+      )
     : [];
-  const setReturned = (id: string, on: ISODate | null) =>
+
+  const setReturned = (
+    id: string,
+    on: ISODate | null,
+  ) =>
     save({
       ...state,
+
       plans: state.plans.map((x) => {
         if (x.id !== id) return x;
-        if (on) return { ...x, status: "returned" as const, returnedOn: on };
+
+        if (on) {
+          return {
+            ...x,
+            status: "returned" as const,
+            returnedOn: on,
+          };
+        }
+
         const rest = { ...x };
+
         delete rest.returnedOn;
         delete rest.refundStage;
-        return { ...rest, status: "active" as const };
+
+        return {
+          ...rest,
+          status: "active" as const,
+        };
       }),
     });
+
   const showCheckIn =
-    checkInOpen && due && /^\d{4}-\d{2}-\d{2}$/.test(due) && state.money;
+    checkInOpen &&
+    due &&
+    /^\d{4}-\d{2}-\d{2}$/.test(due) &&
+    state.money;
 
   const first = risks[0];
+
   const statusTone = !timeline
     ? null
     : risks.some((r) => r.level === "fails")
@@ -143,21 +213,34 @@ function Overview({
 
   return (
     <>
-      {/* One job here: your plans and your money, the inputs. What to do about them lives on Tonight. */}
+      {/* One job here: your plans and your money,
+          the inputs. What to do about them lives
+          on Tonight. */}
+
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
             Your plans
           </h1>
+
           {timeline && state.plans.length > 0 && (
             <p className="tabular mt-1 text-lg text-muted-foreground">
-              {formatUSD(timeline.owed)} left to pay on {state.plans.length}{" "}
-              {state.plans.length === 1 ? "plan" : "plans"}
+              {formatUSD(timeline.owed)} left to pay
+              on {state.plans.length}{" "}
+              {state.plans.length === 1
+                ? "plan"
+                : "plans"}
             </p>
           )}
         </div>
+
         {!state.sample && (
-          <Button variant="outline" size="sm" className="h-11 px-4" onClick={() => clearState()}>
+          <Button
+            variant="outline"
+            size="sm"
+            className="h-11 px-4"
+            onClick={() => clearState()}
+          >
             Start over
           </Button>
         )}
@@ -180,7 +263,12 @@ function Overview({
           onSave={save}
           onClose={() => {
             setCheckInOpen(false);
-            window.history.replaceState(null, "", "/plans");
+
+            window.history.replaceState(
+              null,
+              "",
+              "/plans",
+            );
           }}
         />
       )}
@@ -190,6 +278,7 @@ function Overview({
           href="/tonight"
           className={cn(
             "flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-md px-4 py-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+
             statusTone === "short"
               ? "bg-short-soft"
               : statusTone === "tight"
@@ -199,22 +288,32 @@ function Overview({
         >
           <span className="flex items-center gap-2 font-semibold">
             {statusTone === "ok" ? (
-              <ShieldCheck className="size-5 shrink-0 text-ok" aria-hidden />
+              <ShieldCheck
+                className="size-5 shrink-0 text-ok"
+                aria-hidden
+              />
             ) : (
               <TriangleAlert
                 className={cn(
                   "size-5 shrink-0",
-                  statusTone === "short" ? "text-short" : "text-tight",
+
+                  statusTone === "short"
+                    ? "text-short"
+                    : "text-tight",
                 )}
                 aria-hidden
               />
             )}
+
             {first
               ? `${guardTitle(risks)} ${first.lender} on ${formatShort(first.date)}${risks.length > 1 ? " first" : ""}.`
               : "Every payment clears in the next 6 weeks."}
           </span>
+
           <span className="text-sm font-semibold text-primary">
-            {first ? "See what to do tonight" : "Open Tonight"}
+            {first
+              ? "See what to do tonight"
+              : "Open Tonight"}
           </span>
         </Link>
       )}
@@ -222,11 +321,17 @@ function Overview({
       <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
         <div className="space-y-4">
           {state.plans.length > 0 ? (
-            <section aria-labelledby="plans" className="space-y-3">
-              {/* The count and the total already sit under the page title. */}
+            <section
+              aria-labelledby="plans"
+              className="space-y-3"
+            >
+              {/* The count and the total already
+                  sit under the page title. */}
+
               <h2 id="plans" className="sr-only">
                 Plans
               </h2>
+
               <ul className="space-y-2">
                 {state.plans.map((p) => (
                   <PlanCard
@@ -235,22 +340,46 @@ function Overview({
                     state={state}
                     today={today}
                     returnedOn={returns[p.id] ?? null}
-                    onReturned={(on) => setReturned(p.id, on)}
-                    onUndoReturn={() => setReturned(p.id, null)}
+                    onReturned={(on) =>
+                      setReturned(p.id, on)
+                    }
+                    onUndoReturn={() =>
+                      setReturned(p.id, null)
+                    }
                     onMissed={(date, missed) =>
                       save({
                         ...state,
+
                         plans: state.plans.map((x) =>
                           x.id !== p.id
                             ? x
-                            : { ...x, missed: missed ? [...new Set([...(x.missed ?? []), date])] : (x.missed ?? []).filter((d) => d !== date) },
+                            : {
+                                ...x,
+
+                                missed: missed
+                                  ? [
+                                      ...new Set([
+                                        ...(x.missed ??
+                                          []),
+                                        date,
+                                      ]),
+                                    ]
+                                  : (
+                                      x.missed ?? []
+                                    ).filter(
+                                      (d) => d !== date,
+                                    ),
+                              },
                         ),
                       })
                     }
                     onRemove={() =>
                       save({
                         ...state,
-                        plans: state.plans.filter((x) => x.id !== p.id),
+
+                        plans: state.plans.filter(
+                          (x) => x.id !== p.id,
+                        ),
                       })
                     }
                   />
@@ -259,28 +388,55 @@ function Overview({
             </section>
           ) : (
             <p className="rounded-md border border-dashed p-4 text-muted-foreground">
-              No plans yet. Add your first Klarna, Afterpay or Affirm plan
-              below.
+              No plans yet. Add your first Klarna,
+              Afterpay or Affirm plan below.
             </p>
           )}
+
           <div id="add" className="scroll-mt-28">
             <AddPlan
               today={today}
               sample={state.sample}
               onAdd={(plan) => {
-                const next = { ...state, plans: [...state.plans, plan] };
-                // Not saved (the schema refused it): no "plan added"; the form keeps what was typed and says why.
+                const next = {
+                  ...state,
+                  plans: [...state.plans, plan],
+                };
+
+                // Not saved (the schema refused it):
+                // no "plan added"; the form keeps
+                // what was typed and says why.
                 if (!save(next)) return false;
+
                 if (next.money) {
-                  const n = debitRisks(next, today).filter(
+                  const n = debitRisks(
+                    next,
+                    today,
+                  ).filter(
                     (r) => !r.disputed,
                   ).length;
+
                   setNotice(
-                    `${plan.lender} plan added. Tonight updated: ${n === 0 ? "every payment clears." : n === 1 ? "1 payment at risk." : `${n} payments at risk.`}`,
+                    `${plan.lender} plan added. Tonight updated: ${
+                      n === 0
+                        ? "every payment clears."
+                        : n === 1
+                          ? "1 payment at risk."
+                          : `${n} payments at risk.`
+                    }`,
                   );
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                  setTimeout(() => setNotice(null), 8_000);
+
+                  window.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                  });
+
+                  setTimeout(
+                    () => setNotice(null),
+                    8_000,
+                  );
                 }
+
                 return true;
               }}
             />
@@ -292,9 +448,13 @@ function Overview({
           className="h-fit space-y-3 rounded-md border bg-card p-4"
         >
           <div className="flex items-center justify-between gap-3">
-            <h2 id="money" className="text-lg font-semibold">
+            <h2
+              id="money"
+              className="text-lg font-semibold"
+            >
               Your money
             </h2>
+
             {state.money && !editMoney && (
               <Button
                 variant="outline"
@@ -305,25 +465,54 @@ function Overview({
               </Button>
             )}
           </div>
+
           {state.money && !editMoney ? (
             <dl className="tabular grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-              <dt className="text-muted-foreground">In checking</dt>
-              <dd>{formatUSD(state.money.balance)}</dd>
-              <dt className="text-muted-foreground">Paycheck</dt>
+              <dt className="text-muted-foreground">
+                In checking
+              </dt>
+
+              <dd>
+                {formatUSD(state.money.balance)}
+              </dd>
+
+              <dt className="text-muted-foreground">
+                Paycheck
+              </dt>
+
               <dd>
                 {formatUSD(state.money.paycheck)},{" "}
-                {FREQUENCY_LABEL[state.money.frequency].toLowerCase()}
+                {FREQUENCY_LABEL[
+                  state.money.frequency
+                ].toLowerCase()}
               </dd>
-              <dt className="text-muted-foreground">Next payday</dt>
-              <dd>{formatShort(state.money.nextPayday)}</dd>
-              <dt className="text-muted-foreground">Rent</dt>
+
+              <dt className="text-muted-foreground">
+                Next payday
+              </dt>
+
+              <dd>
+                {formatShort(state.money.nextPayday)}
+              </dd>
+
+              <dt className="text-muted-foreground">
+                Rent
+              </dt>
+
               <dd>
                 {state.money.rent > 0
                   ? `${formatUSD(state.money.rent)} on day ${state.money.rentDay}`
                   : "None"}
               </dd>
-              <dt className="text-muted-foreground">Everyday</dt>
-              <dd>{formatUSD(state.money.weeklySpend)} a week</dd>
+
+              <dt className="text-muted-foreground">
+                Everyday
+              </dt>
+
+              <dd>
+                {formatUSD(state.money.weeklySpend)}{" "}
+                a week
+              </dd>
             </dl>
           ) : (
             <>
@@ -332,23 +521,35 @@ function Overview({
                   Add your money to see the forecast.
                 </p>
               )}
+
               <MoneyForm
                 initial={state.money}
                 today={today}
                 onSave={(money) => {
-                  save({ ...state, money });
+                  save({
+                    ...state,
+                    money,
+                  });
+
                   setEditMoney(false);
                 }}
               />
             </>
           )}
+
           {state.money && !editMoney && (
-            <LimitsForm state={state} onSave={save} />
+            <LimitsForm
+              state={state}
+              onSave={save}
+            />
           )}
         </section>
       </div>
 
-      <PaymentsList plans={state.plans} today={today} />
+      <PaymentsList
+        plans={state.plans}
+        today={today}
+      />
 
       {timeline && !state.plus && (
         <PlusOffer

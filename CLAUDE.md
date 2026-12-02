@@ -1,31 +1,141 @@
-# Fourcast — правила для AI-сессий
+# Monyuny — Rules for AI Sessions
 
-Сначала прочитай `BRIEF.md` и свою строку в `TASKS.md` (у Бексултана ещё `notes/TASKS_Beksultan*.md`: личные заметки, папка `notes/` вне git). Одна задача — одна сессия.
+First, read `BRIEF.md` and your assigned row in `TASKS.md`
+(Beksultan should also read `notes/TASKS_Beksultan*.md`:
+personal notes; the `notes/` directory is excluded from Git).
+One task per session.
 
-## Правила
-- **Хозяева файлов** (подробно в `TASKS.md`): Аят — `app/**/page.tsx`, `app/layout.tsx`, `app/globals.css`, `components/**`, `DESIGN.md`; Бексултан — `lib/**`, `app/api/**`, `scripts/**`, конфиги, `README.md`. Чужие файлы не трогаем.
-- **Фронт берёт данные только через контракт** (`lib/types.ts`, функции `lib/plan.ts`, `lib/sample.ts`, `lib/storage.ts`, `lib/ics.ts`, `lib/image.ts`, `/api/read-plan`). Деньги на фронте не считаем, в AI напрямую не ходим. Сигнатуры меняем только вдвоём.
-- **Даты** — строки `YYYY-MM-DD` (`lib/dates.ts`), **суммы** — целые центы, форматирует только UI (`formatUSD`). `today` берём в браузере (`todayISO()`) и передаём в функции.
-- localStorage читаем после монтирования (`useEffect`). Битые данные `loadState()` сбрасывает сам.
-- Цвета и шрифты только из темы (`app/globals.css`), без hex в компонентах. Тексты экранов из `DESIGN.md`, без lorem ipsum. Иконки Lucide, без эмодзи и AI-картинок.
-- У каждого экрана есть состояния загрузки, пусто и ошибка. Нерабочие кнопки прячем. Образец данных подписан «Sample data».
-- AI только через `lib/llm.ts`. Ключи только в `.env` на сервере, никаких `NEXT_PUBLIC_`.
-- Тесты — только `lib/plan.test.ts` (`npm test`) и один GitHub Action. Поменял расчёт — обнови тест и `demo_inputs.md`.
-- **Next.js 16.4 с `cacheComponents`** отличается от того, что ты помнишь. Перед кодом про роутинг, кэш или route handlers читай `node_modules/next/dist/docs/`. В GET route handler, который читает env или время, вызывай `await connection()`.
-- Маленькие коммиты, только от своего имени, без `Co-Authored-By`. Без сабагентов. В конце сессии — своя строка в `TASKS.md` и «Решения» в `BRIEF.md`.
+## Rules
 
-## Карта кода
-- `lib/types.ts` — контракт фронт ↔ бэк
-- `lib/plan.ts` — лента, статус, проверка покупки, `fitsByDay`, лучший день, Payday Sync (день после зарплаты), **Guard: модель утра, `debitRisks`, `moveAmount`**
-- `lib/plan.test.ts` — золотые числа демо и крайние случаи
-- `lib/dates.ts` — даты без часовых поясов, `formatUSD`, `formatShort`
-- `lib/sample.ts` — образец данных и текст Klarna для демо (от сегодняшней даты)
-- `lib/storage.ts` — localStorage со схемой (`lib/schema.ts`, zod)
-- `lib/ics.ts` — календарь: напоминание накануне про утро («before your paycheck lands», что сделать) и ссылка `/?due=`
-- `lib/image.ts` — ужать скриншот до 1280 px в браузере
-- `lib/llm.ts`, `lib/read-plan.ts` — AI: в каждом слоте список моделей, на 429/404/5xx — следующая; бюджет 10 с, на последней (Gemma 4 31B) — 40 с
-- `app/api/read-plan`, `app/api/dispute`, `app/api/health`, `app/api/checkout` (+ `/confirm`) — единственный сервер; `lib/dispute.ts` — письмо о споре (шаблон всегда, AI только если сохранил факты); `lib/stripe.ts` — Stripe только с `sk_test_`
-- `components/app-shell.tsx` — рамка всех страниц: сайт (шапка) и приложение (боковое меню с 1024 px, вкладки, нижняя панель на телефоне, полоса «Sample data»)
-- `app/tonight/page.tsx`, `components/concept/*`, `lib/concept.ts` — экран Tonight, образец `getConceptSample`, возвраты; `components/payments-list.tsx` и `planHistory` — история платежей
-- `app/page.tsx` — лендинг (`components/landing.tsx`)
-- Деплой — Vercel (push в `main` = прод); `scripts/smoke.mjs` (`npm run smoke -- <url>`) — проверка после деплоя
+- **File ownership** (detailed in `TASKS.md`):
+  Ayat — `app/**/page.tsx`, `app/layout.tsx`,
+  `app/globals.css`, `components/**`, `DESIGN.md`;
+  Beksultan — `lib/**`, `app/api/**`, `scripts/**`,
+  configuration files, `README.md`.
+  Do not modify files assigned to someone else.
+
+- **The frontend accesses data only through the defined contract**
+  (`lib/types.ts`, functions in `lib/plan.ts`, `lib/sample.ts`,
+  `lib/storage.ts`, `lib/ics.ts`, `lib/image.ts`, `/api/read-plan`).
+  Do not perform financial calculations on the frontend or
+  access AI services directly.
+  Function signatures may only be changed by mutual agreement.
+
+- **Dates** are `YYYY-MM-DD` strings (`lib/dates.ts`).
+  **Monetary amounts** are integer cents and are formatted
+  only by the UI using `formatUSD`.
+  Obtain `today` in the browser using `todayISO()` and
+  pass it into functions.
+
+- Read localStorage only after mounting (`useEffect`).
+  Invalid or corrupted data is automatically reset by
+  `loadState()`.
+
+- Use colors and fonts exclusively from the theme
+  (`app/globals.css`). Do not hardcode hexadecimal colors
+  inside components.
+  Screen copy comes from `DESIGN.md`, with no Lorem Ipsum.
+  Use Lucide icons, without emojis or AI-generated images.
+
+- Every screen must include loading, empty and error states.
+  Hide nonfunctional buttons.
+  Sample data must be labeled "Sample data".
+
+- AI services must only be accessed through `lib/llm.ts`.
+  API keys must remain in the server-side `.env` file.
+  Never expose them through `NEXT_PUBLIC_` variables.
+
+- Tests are limited to `lib/plan.test.ts` (`npm test`)
+  and one GitHub Action.
+  If you change a calculation, update the corresponding
+  test and `demo_inputs.md`.
+
+- **Next.js 16.4 with `cacheComponents`** differs from
+  previous versions you may be familiar with.
+  Before writing code involving routing, caching or
+  route handlers, read `node_modules/next/dist/docs/`.
+  In a GET route handler that reads environment variables
+  or the current time, call `await connection()`.
+
+- Keep commits small and commit only under your own name,
+  without `Co-Authored-By`.
+  Do not use subagents.
+  At the end of each session, update your assigned row
+  in `TASKS.md` and the "Decisions" section in `BRIEF.md`.
+
+## Code Map
+
+- `lib/types.ts`
+  — Frontend-to-backend contract.
+
+- `lib/plan.ts`
+  — Timeline, payment status, purchase affordability check,
+  `fitsByDay`, best purchase day, Payday Sync
+  (the day after payday), and **Guard: morning balance
+  model, `debitRisks`, `moveAmount`**.
+
+- `lib/plan.test.ts`
+  — Expected demo calculation results and edge cases.
+
+- `lib/dates.ts`
+  — Timezone-independent dates, `formatUSD`, `formatShort`.
+
+- `lib/sample.ts`
+  — Sample data and Klarna demonstration text,
+  generated relative to today's date.
+
+- `lib/storage.ts`
+  — localStorage with schema validation
+  (`lib/schema.ts`, Zod).
+
+- `lib/ics.ts`
+  — Calendar functionality: an evening-before reminder
+  about the next morning's payment
+  ("before your paycheck lands"), recommended actions,
+  and the `/?due=` link.
+
+- `lib/image.ts`
+  — Compress screenshots to 1280 px in the browser.
+
+- `lib/llm.ts`, `lib/read-plan.ts`
+  — AI functionality: each slot contains a list of models.
+  On HTTP 429, 404 or 5xx errors, proceed to the next model.
+  The time budget is 10 seconds, except for the final
+  model (Gemma 4 31B), which has a 40-second budget.
+
+- `app/api/read-plan`, `app/api/dispute`,
+  `app/api/health`, `app/api/checkout` (including `/confirm`)
+  — The application's only server-side endpoints.
+
+- `lib/dispute.ts`
+  — Dispute letter generation.
+  A template is always available.
+  AI-generated letters are used only if they preserve
+  the original facts.
+
+- `lib/stripe.ts`
+  — Stripe integration restricted to `sk_test_` keys.
+
+- `components/app-shell.tsx`
+  — Shared layout for all pages:
+  website header and application interface, including
+  a sidebar starting at 1024 px, tabs, mobile bottom
+  navigation and the "Sample data" banner.
+
+- `app/tonight/page.tsx`, `components/concept/*`,
+  `lib/concept.ts`
+  — Tonight screen, `getConceptSample` sample data
+  and refund tracking.
+
+- `components/payments-list.tsx` and `planHistory`
+  — Payment history.
+
+- `app/page.tsx`
+  — Landing page (`components/landing.tsx`).
+
+- Deployment
+  — Vercel. Pushing to `main` deploys to production.
+
+- `scripts/smoke.mjs`
+  — Post-deployment smoke testing.
+  Run using `npm run smoke -- <url>`.

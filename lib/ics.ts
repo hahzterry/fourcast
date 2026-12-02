@@ -38,17 +38,17 @@ export function buildIcs(state: AppState, today: ISODate, baseUrl: string): stri
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Fourcast//Pay in 4 forecast//EN",
+    "PRODID:-//Monyuny//Pay in 4 forecast//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
-    "X-WR-CALNAME:Fourcast",
+    "X-WR-CALNAME:Monyuny",
   ];
   const stamp = `${compact(today)}T000000Z`;
 
   const event = (uid: string, date: ISODate, summary: string, description: string, url: string, alarm: string | null) => {
     lines.push(
       "BEGIN:VEVENT",
-      `UID:${uid}@fourcast`,
+      `UID:${uid}@monyuny`,
       `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${compact(date)}`,
       `DTEND;VALUE=DATE:${compact(addDays(date, 1))}`,

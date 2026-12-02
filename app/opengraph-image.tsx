@@ -1,20 +1,41 @@
-// The link preview (Open Graph and Twitter card), drawn once at build time.
-// The only file where colors are written as hex: this image is rendered outside the page, so it
-// can't read the theme's CSS variables. The values are copied from app/globals.css; keep them in step.
+// Monyuny — Open Graph and Twitter social sharing image.
+//
+// The only file where colors are written as hex:
+// this image is rendered outside the page, so it
+// cannot read the theme's CSS variables.
+//
+// All colors are synchronized with app/globals.css.
+// Brand palette: Forest Green × Electric Lime × Soft Lavender.
+
 import { ImageResponse } from "next/og";
 
-export const alt = "Fourcast: know tonight if tomorrow's payment will clear";
-export const size = { width: 1200, height: 630 };
+export const alt =
+  "Monyuny: know tonight if tomorrow's payment will clear";
+
+export const size = {
+  width: 1200,
+  height: 630,
+};
+
 export const contentType = "image/png";
 
-const INK = "#0f1f1a"; // --foreground
-const PAPER = "#f5f7f4"; // --background
-const GREEN = "#0b6e4f"; // --primary
-const SUN = "#fcefd3"; // --tight-soft
-const SHORT_SOFT = "#fde4d8"; // --short-soft
-const SHORT = "#b83e0b"; // --short
-const OK_SOFT = "#dff2e8"; // --ok-soft
-const MUTED = "#4f5f58"; // --muted-foreground
+/* Monyuny brand colors */
+
+const INK = "#10251c"; // --foreground
+const PAPER = "#f8f9f2"; // --background
+const GREEN = "#07543d"; // --primary
+const LIME = "#d4fa65"; // --lime
+const WHITE = "#ffffff"; // --card
+
+/* Financial status colors */
+
+const PAYDAY = "#6844c4"; // --payday
+const PAYDAY_SOFT = "#eae4ff"; // --payday-soft
+
+const SHORT = "#c52e48"; // --short
+const SHORT_SOFT = "#ffe3e8"; // --short-soft
+
+const MUTED = "#526258"; // --muted-foreground
 
 export default function Image() {
   return new ImageResponse(
@@ -31,39 +52,163 @@ export default function Image() {
           color: INK,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+        {/* Monyuny brand identity */}
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 20,
+          }}
+        >
           {/* The mark from components/logo.tsx */}
-          <svg width="72" height="72" viewBox="0 0 32 32">
-            <rect width="32" height="32" rx="8" fill={GREEN} />
+
+          <svg
+            width="72"
+            height="72"
+            viewBox="0 0 32 32"
+          >
+            <rect
+              width="32"
+              height="32"
+              rx="8"
+              fill={GREEN}
+            />
+
             <path
               d="M16 6.5 6.5 19h20M16 6.5v19"
               fill="none"
-              stroke={PAPER}
+              stroke={WHITE}
               strokeWidth="3.25"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <path d="M19 17.4a4 4 0 0 1 8 0z" fill={SUN} />
+
+            <path
+              d="M19 17.4a4 4 0 0 1 8 0z"
+              fill={LIME}
+            />
           </svg>
-          <div style={{ display: "flex", fontSize: 52, letterSpacing: -2 }}>
-            <span>four</span>
-            {/* Two spans leave a word gap in the image renderer; pull the second one back. */}
-            <span style={{ color: GREEN, marginLeft: -8 }}>cast</span>
+
+          {/* Monyuny wordmark */}
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              fontSize: 52,
+              fontWeight: 700,
+              letterSpacing: -2,
+              color: GREEN,
+            }}
+          >
+            monyuny.
           </div>
         </div>
 
-        <div style={{ display: "flex", fontSize: 84, lineHeight: 1.08, letterSpacing: -3, maxWidth: 1000 }}>
-          Know tonight if tomorrow’s payment will clear
+        {/* Main headline */}
+
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            fontSize: 84,
+            fontWeight: 700,
+            lineHeight: 1.08,
+            letterSpacing: -3,
+            maxWidth: 1056,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              color: INK,
+            }}
+          >
+            Know tonight if
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              color: INK,
+            }}
+          >
+            tomorrow’s payment
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+            }}
+          >
+            <span
+              style={{
+                display: "flex",
+                background: LIME,
+                color: GREEN,
+                padding: "0px 18px 8px",
+                borderRadius: 16,
+              }}
+            >
+              will clear.
+            </span>
+          </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 30 }}>
-          <div style={{ display: "flex", padding: "12px 22px", borderRadius: 999, background: SHORT_SOFT, color: SHORT }}>
+        {/* Financial status indicators */}
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 16,
+            fontSize: 26,
+          }}
+        >
+          {/* Payment risk */}
+
+          <div
+            style={{
+              display: "flex",
+              padding: "12px 22px",
+              borderRadius: 999,
+              background: SHORT_SOFT,
+              color: SHORT,
+              fontWeight: 600,
+            }}
+          >
             Autopay at 6 am
           </div>
-          <div style={{ display: "flex", padding: "12px 22px", borderRadius: 999, background: OK_SOFT, color: GREEN }}>
+
+          {/* Payday */}
+
+          <div
+            style={{
+              display: "flex",
+              padding: "12px 22px",
+              borderRadius: 999,
+              background: PAYDAY_SOFT,
+              color: PAYDAY,
+              fontWeight: 600,
+            }}
+          >
             Paycheck at 3 pm
           </div>
-          <div style={{ display: "flex", marginLeft: 8, color: MUTED }}>Klarna, Afterpay, Affirm, Zip</div>
+
+          {/* Supported BNPL providers */}
+
+          <div
+            style={{
+              display: "flex",
+              marginLeft: 8,
+              color: MUTED,
+              fontSize: 24,
+            }}
+          >
+            Klarna, Afterpay, Affirm, Zip
+          </div>
         </div>
       </div>
     ),
