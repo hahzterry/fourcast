@@ -43,7 +43,7 @@ Desktop (1440 px): top bar with the same three links; content max 1080 px, two c
 
 ```
 / (has data)                         /timeline                        /check
-Fourcast        [Sample data] Reset  It's tight.                      Check a buy
+Monyuny        [Sample data] Reset  It's tight.                      Check a buy
 It's tight. Lowest $27.50, Dec 3 >   Lowest point: $27.50 on Thu,     Price [$240]   4 payments
 Your plans · $640.00 left to pay       Dec 3, the day before payday.  [Check it]
 [K  Target  $80.00 × 3  Thu Nov 19]  S M T W T F S                    Not right now.
@@ -68,14 +68,14 @@ Your money [7 fields]                [Add due dates to my calendar]    Payday Sy
 - Footer: "Not financial advice. Your data stays in your browser."
 
 - Save error (Add a plan): "We couldn't save this plan. Check the amount and the number of payments, or type it in." Button **Type it in**. Manual form: "We couldn't save this plan. Check the amount and the number of payments." / "That's more than $10M. Check the amount." / "Payments left should be 1 to 36."
-- Tonight, after **I moved $25.00**: title "Marked as moved." (tight payment: "Marked as seen."), line "Fourcast can't see your bank. Plans and Forecast keep counting your last typed balance until you update it.", buttons **Update my balance**, **Undo**. Never "covered": Fourcast only knows what the person told it.
-- Tonight, move amount: "$12.50 short + $10 so one card swipe doesn't sink it, rounded up to $25.00." Log: "What Fourcast caught", "1 payment flagged, 1 handled, 1 return followed", "From your plans for the next 6 weeks. Fourcast doesn't see your bank, so \"moved\" is what you told it."
+- Tonight, after **I moved $25.00**: title "Marked as moved." (tight payment: "Marked as seen."), line "Monyuny can't see your bank. Plans and Forecast keep counting your last typed balance until you update it.", buttons **Update my balance**, **Undo**. Never "covered": Fourcast only knows what the person told it.
+- Tonight, move amount: "$12.50 short + $10 so one card swipe doesn't sink it, rounded up to $25.00." Log: "What Monyuny caught", "1 payment flagged, 1 handled, 1 return followed", "From your plans for the next 6 weeks. Monyuny doesn't see your bank, so \"moved\" is what you told it."
 - Plus, one wording everywhere (paywall, Pricing, FAQ): "A calendar reminder at 8 pm…", "How much short a new buy would run you, and the first day it fits", choice **$29.99 a year** (Save 50%) / **$4.99 a month** under "After the trial", "Cancel any time on Before you buy.", "Stripe test mode: card 4242 4242 4242 4242, no real money moves." Pricing, "How the trial works": Today / 8 pm before your first risky payment / Your second payday.
 - Check what we read (Add a plan): "$43.00 × 34 left, next Tue, Dec 1, every month, 2 of 36 paid" (frequency always; "X of Y paid" when the text gave the total).
 - Old balance (Tonight, Forecast; only when the balance was typed on an earlier day): "Your balance is from Thu, Nov 12. Update it so the answer here is right." Button **Update my balance**.
-- Page titles: "Tonight · Fourcast", "Plans · Fourcast", "Forecast · Fourcast", "Before you buy · Fourcast", "Write my dispute · Fourcast", "Pricing · Fourcast", "FAQ · Fourcast"; the landing keeps the full line.
-- Reminder opened where there are no plans (`/plans?due=…`, empty browser): "This reminder was made on another device. Fourcast keeps your plans in the browser where you added them." Then the usual two buttons.
-- Landing, story before JavaScript: "Without Fourcast, sample data" with three steps, "The evening before: Enough for today, not for the morning.", "6 am: Autopay takes the payment. It fails.", "3 pm: The paycheck lands. Too late." No amounts: they are counted from today in the browser.
+- Page titles: "Tonight · Fourcast", "Plans · Monyuny", "Monyuny · Monyuny", "Before you buy · Monyuny", "Write my dispute · Monyuny", "Pricing · Monyuny", "FAQ · Fourcast"; the landing keeps the full line.
+- Reminder opened where there are no plans (`/plans?due=…`, empty browser): "This reminder was made on another device. Monyuny keeps your plans in the browser where you added them." Then the usual two buttons.
+- Landing, story before JavaScript: "Without Monyuny, sample data" with three steps, "The evening before: Enough for today, not for the morning.", "6 am: Autopay takes the payment. It fails.", "3 pm: The paycheck lands. Too late." No amounts: they are counted from today in the browser.
 - Landing motion: one moving band ("Debit at 6 am. Paycheck at 3 pm. Limit cut by 5 pm."); the lenders line stands still.
 - Keyboard: "Skip to content" is the first Tab stop on every page.
 - Contrast: `--payday` #2c6bd7 and `--short` #b83e0b (were #2e6fe0 and #c2410c), so small text on them and on their soft tints is at least 4.5:1.
