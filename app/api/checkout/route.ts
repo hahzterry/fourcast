@@ -1,20 +1,59 @@
 import { limitAiRoute } from "@/lib/rate-limit";
 import {
-  PLUS_MONTHLY_CENTS,
-  PLUS_PRICE_CENTS,
   stripeClient,
   trialEndUnix,
 } from "@/lib/stripe";
 
-// POST { trialEnds: "YYYY-MM-DD", plan?: "year" | "month" }
-// Returns { url } of a Stripe Checkout page.
-// Monyuny Plus at $29.99 a year (default) or $4.99 a month,
-// free until trialEnds (the user's second payday).
-// No Stripe key → 503 no_keys.
+export const runtime = "nodejs";
+
+const MAX_TRIAL_DAYS = 65;
+
+/**
+ * Production Stripe Checkout.
+ *
+ * POST {
+ *   trialEnds: "YYYY-MM-DD",
+ *   plan?: "year" | "month"
+ * }
+ *
+ * Returns:
+ * {
+ *   url: string
+ * }
+ *
+ * Monyuny Plus:
+ * Monthly: $4.99
+ * Annual: $29.99
+ *
+ * Free trial until the user's second payday,
+ * subject to the maximum trial duration.
+ */
+
 export async function POST(request: Request) {
-  // 30 a minute per IP: every call creates a Stripe session.
-  const limited = await limitAiRoute("checkout", request);
+  // Limit checkout session creation per IP address.
+  const limited = await limitAiRoute(
+    "checkout",
+    request
+  );
+
   if (limited) return limited;
+
+  // Require a production Stripe secret key.
+  const secretKey = process.env.STRIPE_SECRET_KEY;
+
+  if (!secretKey || !secretKey.startsWith("sk_live_")) {
+    console.error(
+      "[checkout] Production Stripe credentials are missing."
+    );
+
+    return Response.json(
+      {
+        error: "Payments are currently unavailable.",
+        code: "no_keys",
+      },
+      { status: 503 },
+    );
+  }
 
   const stripe = stripeClient();
 
@@ -28,6 +67,32 @@ export async function POST(request: Request) {
     );
   }
 
+  // Read permanent Stripe production Price IDs.
+  const monthlyPriceId =
+    process.env.STRIPE_PRICE_MONTHLY;
+
+  const yearlyPriceId =
+    process.env.STRIPE_PRICE_YEARLY;
+
+  if (
+    !monthlyPriceId ||
+    !yearlyPriceId ||
+    !monthlyPriceId.startsWith("price_") ||
+    !yearlyPriceId.startsWith("price_")
+  ) {
+    console.error(
+      "[checkout] Stripe production Price IDs are missing."
+    );
+
+    return Response.json(
+      {
+        error: "Subscription pricing is unavailable.",
+        code: "no_prices",
+      },
+      { status: 503 },
+    );
+  }
+
   let body: {
     trialEnds?: unknown;
     plan?: unknown;
@@ -36,16 +101,28 @@ export async function POST(request: Request) {
   try {
     const raw: unknown = await request.json();
 
-    if (raw && typeof raw === "object") {
+    if (
+      raw &&
+      typeof raw === "object" &&
+      !Array.isArray(raw)
+    ) {
       body = raw;
     }
   } catch {
-    // handled below as a bad request
+    return Response.json(
+      {
+        error: "Invalid request body.",
+        code: "bad_request",
+      },
+      { status: 400 },
+    );
   }
 
   const { trialEnds } = body;
+
   const plan = body.plan ?? "year";
 
+  // Validate the requested subscription plan.
   if (
     typeof trialEnds !== "string" ||
     !/^\d{4}-\d{2}-\d{2}$/.test(trialEnds) ||
@@ -62,75 +139,175 @@ export async function POST(request: Request) {
     );
   }
 
-  const origin = new URL(request.url).origin;
+  // Reject invalid calendar dates.
+  const trialDate = new Date(
+    `${trialEnds}T00:00:00.000Z`
+  );
+
+  if (
+    Number.isNaN(trialDate.getTime()) ||
+    trialDate.toISOString().slice(0, 10) !== trialEnds
+  ) {
+    return Response.json(
+      {
+        error: "Invalid trial expiration date.",
+        code: "bad_request",
+      },
+      { status: 400 },
+    );
+  }
+
+  // Prevent excessively long client-requested trials.
+  const nowUnix = Math.floor(Date.now() / 1000);
+
+  const maximumTrialEnd =
+    nowUnix + MAX_TRIAL_DAYS * 24 * 60 * 60;
+
+  const requestedTrialEnd =
+    trialEndUnix(trialEnds);
+
+  if (
+    !Number.isFinite(requestedTrialEnd) ||
+    requestedTrialEnd > maximumTrialEnd ||
+    requestedTrialEnd < nowUnix + 48 * 60 * 60
+  ) {
+    return Response.json(
+      {
+        error: "Invalid subscription trial period.",
+        code: "invalid_trial",
+      },
+      { status: 400 },
+    );
+  }
+
+  // Select the configured production Stripe Price ID.
+  const priceId =
+    plan === "month"
+      ? monthlyPriceId
+      : yearlyPriceId;
+
+  // Use a trusted production domain for redirects.
+  const configuredUrl =
+    process.env.NEXT_PUBLIC_APP_URL ||
+    "https://monyuny.com";
+
+  let origin: string;
 
   try {
-    const session = await stripe.checkout.sessions.create({
-      mode: "subscription",
+    const appUrl = new URL(configuredUrl);
 
-      line_items: [
-        {
-          quantity: 1,
+    if (appUrl.protocol !== "https:") {
+      throw new Error("HTTPS is required.");
+    }
 
-          price_data: {
-            currency: "usd",
+    origin = appUrl.origin;
+  } catch {
+    console.error(
+      "[checkout] Invalid production application URL."
+    );
 
-            unit_amount:
-              plan === "month"
-                ? PLUS_MONTHLY_CENTS
-                : PLUS_PRICE_CENTS,
+    return Response.json(
+      {
+        error: "Checkout configuration is unavailable.",
+        code: "configuration_error",
+      },
+      { status: 503 },
+    );
+  }
 
-            recurring: {
-              interval: plan,
-            },
+  try {
+    // Create a live recurring subscription Checkout session.
+    const session =
+      await stripe.checkout.sessions.create({
+        mode: "subscription",
 
-            product_data: {
-              name: "Monyuny Plus",
+        payment_method_collection: "always",
 
-              description:
-                "A heads-up at 8 pm before a pay-later payment won't make it. Payday Sync. Exact shortfall before you buy.",
+        line_items: [
+          {
+            price: priceId,
+            quantity: 1,
+          },
+        ],
+
+        subscription_data: {
+          trial_end: requestedTrialEnd,
+
+          metadata: {
+            product: "monyuny_plus",
+            billing_plan: plan,
+            trial_ends: trialEnds,
+            environment: "production",
+          },
+
+          trial_settings: {
+            end_behavior: {
+              missing_payment_method: "cancel",
             },
           },
         },
-      ],
 
-      subscription_data: {
-        trial_end: trialEndUnix(trialEnds),
-      },
+        metadata: {
+          product: "monyuny_plus",
+          billing_plan: plan,
+          trial_ends: trialEnds,
+          environment: "production",
+        },
 
-      // Monyuny branding for Stripe Checkout.
-      branding_settings: {
-        display_name: "Monyuny",
-      },
+        // Monyuny Checkout branding.
+        branding_settings: {
+          display_name: "Monyuny",
+        },
 
-      // US product: always US dollars in English,
-      // never converted to the visitor's local currency or language.
-      adaptive_pricing: {
-        enabled: false,
-      },
+        // Keep subscription pricing in US dollars.
+        adaptive_pricing: {
+          enabled: false,
+        },
 
-      locale: "en",
+        // Display Checkout in English.
+        locale: "en",
 
-      success_url: `${origin}/check?session_id={CHECKOUT_SESSION_ID}`,
+        // Return the customer after successful Checkout.
+        success_url:
+          `${origin}/check?session_id={CHECKOUT_SESSION_ID}`,
 
-      cancel_url: `${origin}/check`,
-    });
+        // Return the customer if Checkout is canceled.
+        cancel_url: `${origin}/check`,
+      });
+
+    // Never return a test-mode Checkout session.
+    if (
+      !session.livemode ||
+      !session.id.startsWith("cs_live_")
+    ) {
+      throw new Error(
+        "Stripe returned a non-production Checkout session."
+      );
+    }
 
     if (!session.url) {
-      throw new Error("Stripe returned no checkout URL");
+      throw new Error(
+        "Stripe returned no Checkout URL."
+      );
     }
 
     return Response.json({
       url: session.url,
     });
+
   } catch (err) {
-    console.warn(
-      `[checkout] ${err instanceof Error ? err.message : err}`,
+    console.error(
+      `[checkout] ${
+        err instanceof Error
+          ? err.message
+          : "Unknown Stripe error"
+      }`,
     );
 
     return Response.json(
       {
-        error: "Checkout is unavailable. Try again.",
+        error:
+          "Checkout is currently unavailable. Please try again.",
         code: "stripe_error",
       },
       { status: 502 },
